@@ -1,0 +1,8 @@
+https://github.com/ThrowTheSwitch/Unity/tree/master/src
+
+set PATH=%PATH%;C:\mingw64\bin
+$env:Path += ";C:\mingw64\bin"
+
+gcc 2_unit_testing.c ./libs/unity/unity.c -o 2_unit_testing.exe -DUNITY_OUTPUT_COLOR
+
+.\2_unit_testing.exe
