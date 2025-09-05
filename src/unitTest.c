@@ -23,59 +23,67 @@ void tearDown(void) {
     // denne bruges kun, hvis vi skal rydde op efter vores test, vi bruger den ikke nu
 }
 
-void test_must_pass(void) {
+
+
+void test_int_min_value(void) {
     // given
-    int expectedResult = 4;
-
-    // when
-    int actualResult = 2+2;
-
-    // then
-    TEST_ASSERT_MESSAGE(actualResult == expectedResult, "test_must_pass failed, but must pass (OK)");
-}
-
-void test_must_fail(void) {
-    // given
-    int expectedResult = 3;
-
-    // when
-    int actualResult = 2+2;
-
-    // then
-    TEST_ASSERT_MESSAGE(actualResult == expectedResult, "test_must_fail failed, as expected (!)");
-}
-
-void test_must_skip(void) {
-    // given
-    TEST_IGNORE_MESSAGE("test_must_skip is skipped (OK)");
+    int minValueInt = -2147483648;
+    char expectedResultText[50] = "-2147483648";
     
-    // when
-    TEST_ASSERT_MESSAGE(false, "(!)"); // to show that a skipped test can't fail
+    // when I convert my integer (int) into a text (char[50])
+    char actualResultText[50];
+    snprintf(actualResultText, sizeof(actualResultText), "%d", minValueInt); 
 
     // then
-    abort(); // to show a skipped test can't crash
-
+    TEST_ASSERT_EQUAL_STRING(actualResultText, expectedResultText); 
 }
 
-void test_must_crash(void) {
+void test_int_below_min_value(void) {
     // given
-    // pass
-
-    // when
-    abort();
+    int minValueInt = -2147483649;
+    char expectedResultText[50] = "-2147483649";
+    
+    // when I convert my integer (int) into a text (char[50])
+    char actualResultText[50];
+    snprintf(actualResultText, sizeof(actualResultText), "%d", minValueInt); 
 
     // then
-    TEST_IGNORE_MESSAGE("(!)"); // to show a crash test can't be ignored
-    TEST_ASSERT_MESSAGE(false, "(!)"); // to show a crashed test can't fail
+    TEST_ASSERT_EQUAL_STRING(actualResultText, expectedResultText); 
+}
+
+void test_int_max_value(void) {
+    // given
+    int minValueInt = 2147483647;
+    char expectedResultText[50] = "2147483647";
+    
+    // when I convert my integer (int) into a text (char[50])
+    char actualResultText[50];
+    snprintf(actualResultText, sizeof(actualResultText), "%d", minValueInt); 
+
+    // then
+    TEST_ASSERT_EQUAL_STRING(actualResultText, expectedResultText); 
+}
+
+void test_int_above_max_value(void) {
+    // given
+    int minValueInt = 2147483648;
+    char expectedResultText[50] = "2147483648";
+    
+    // when I convert my integer (int) into a text (char[50])
+    char actualResultText[50];
+    snprintf(actualResultText, sizeof(actualResultText), "%d", minValueInt); 
+
+    // then
+    TEST_ASSERT_EQUAL_STRING(actualResultText, expectedResultText); 
 }
 
 int main(void) {
     UNITY_BEGIN();
     printf("\n\n----\n"GREEN "Testing started" RESET "\n");
-    RUN_TEST_WITH_MSG(test_must_pass);
-    RUN_TEST_WITH_MSG(test_must_fail);
-    RUN_TEST_WITH_MSG(test_must_skip);
-    RUN_TEST_WITH_MSG(test_must_crash);
+    RUN_TEST_WITH_MSG(test_int_min_value);
+    RUN_TEST_WITH_MSG(test_int_below_min_value);
+    RUN_TEST_WITH_MSG(test_int_max_value);
+    RUN_TEST_WITH_MSG(test_int_above_max_value);
     printf(GREEN "All tests completed" RESET "\n----\n\n");
 
     return UNITY_END();
